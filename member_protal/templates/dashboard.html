@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}會員中心 - 會員入口網站{% endblock %}
+{% block container_class %}wide{% endblock %}
+
+{% block content %}
+  <h1>會員入口中心</h1>
+  <div class="info-grid">
+    <div class="info-label">會員編號</div>
+    <div>#{{ user["id"] }}</div>
+
+    <div class="info-label">姓名</div>
+    <div>{{ user["full_name"] }}</div>
+
+    <div class="info-label">登入帳號</div>
+    <div>{{ user["username"] }}</div>
+
+    <div class="info-label">電子郵件</div>
+    <div>{{ user["email"] }}</div>
+
+    <div class="info-label">註冊時間</div>
+    <div>{{ user["created_at"] }}</div>
+  </div>
+  <a href="{{ url_for('logout') }}" class="btn-secondary">登出系統</a>
+{% endblock %}

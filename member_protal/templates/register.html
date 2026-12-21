@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}會員註冊 - 會員入口網站{% endblock %}
+
+{% block content %}
+  <h1>建立會員帳號</h1>
+  <form method="post" action="{{ url_for('register') }}">
+    <div class="form-group">
+      <label for="full_name">姓名 / 顯示名稱</label>
+      <input type="text" id="full_name" name="full_name" required placeholder="例如：王小明" />
+    </div>
+    <div class="form-group">
+      <label for="username">會員帳號（3～20 字元）</label>
+      <input type="text" id="username" name="username" required placeholder="例如：ming_wang" />
+    </div>
+    <div class="form-group">
+      <label for="email">電子郵件</label>
+      <input type="email" id="email" name="email" required placeholder="name@example.com" />
+    </div>
+    <div class="form-group">
+      <label for="password">密碼（至少 6 個字元）</label>
+      <input type="password" id="password" name="password" required />
+    </div>
+    <div class="form-group">
+      <label for="confirm_password">確認密碼</label>
+      <input type="password" id="confirm_password" name="confirm_password" required />
+    </div>
+    <button type="submit" class="btn">立即註冊</button>
+  </form>
+  <div class="footer-link">
+    已經有帳號了？<a href="{{ url_for('login') }}">前往登入</a>
+  </div>
+{% endblock %}

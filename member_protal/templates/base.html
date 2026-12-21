@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}會員入口網站{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a { color: #e2e8f0; text-decoration: none; margin-left: 16px; font-size: 14px; }
+    header a:hover { color: #fff; text-decoration: underline; }
+    .brand { font-weight: 700; font-size: 18px; color: #fff; margin-left: 0; }
+    .container {
+      max-width: 520px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .container.wide { max-width: 760px; }
+    h1 { font-size: 22px; margin-bottom: 20px; text-align: center; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    input:focus { outline: none; border-color: #2563eb; }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-secondary {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .footer-link { text-align: center; margin-top: 16px; font-size: 14px; }
+    .footer-link a { color: #2563eb; text-decoration: none; }
+    .flash {
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .flash.success { background: #dcfce7; color: #166534; }
+    .flash.error { background: #fee2e2; color: #991b1b; }
+    .flash.warning { background: #fef3c7; color: #92400e; }
+    .flash.info { background: #e0f2fe; color: #075985; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px 16px;
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+    .info-label { font-weight: 600; color: #475569; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ url_for('index') }}">會員入口網站</a>
+    <nav>
+      {% if g.user %}
+        <a href="{{ url_for('dashboard') }}">會員中心</a>
+        <a href="{{ url_for('logout') }}">登出</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">登入</a>
+        <a href="{{ url_for('register') }}">註冊</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <div class="container {% block container_class %}{% endblock %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
